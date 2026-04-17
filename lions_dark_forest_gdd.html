@@ -1,0 +1,445 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); }
+.gdd { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem; }
+.title-block { border-left: 3px solid #533AB7; padding-left: 1rem; margin-bottom: 2rem; }
+.title-block h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.5px; }
+.title-block .sub { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+.genre-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.tag { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.tag-purple { background: #EEEDFE; color: #3C3489; }
+.tag-coral { background: #FAECE7; color: #712B13; }
+.tag-teal { background: #E1F5EE; color: #085041; }
+
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2rem; }
+.nav-btn { font-size: 12px; padding: 5px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
+.nav-btn.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+
+.section { display: none; }
+.section.visible { display: block; }
+
+.section-title { font-size: 14px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.card h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.card p, .card li { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; }
+.card ul { padding-left: 1.2rem; }
+
+.char-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.char-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+.char-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+.char-lili .char-icon { background: #FAECE7; color: #712B13; }
+.char-andri .char-icon { background: #E1F5EE; color: #085041; }
+.char-lion .char-icon { background: #EEEDFE; color: #3C3489; }
+.char-name { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+.char-role { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+.char-trait { font-size: 12px; padding: 2px 8px; border-radius: 20px; display: inline-block; margin: 2px 2px 0 0; }
+.trait-combat { background: #FAECE7; color: #712B13; }
+.trait-tech { background: #EEEDFE; color: #3C3489; }
+.trait-support { background: #E1F5EE; color: #085041; }
+
+.chapter-list { display: flex; flex-direction: column; gap: 10px; }
+.chapter { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+.chapter-header { padding: 10px 1rem; display: flex; align-items: center; gap: 10px; cursor: pointer; background: var(--color-background-primary); }
+.chapter-num { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+.chapter-title { font-size: 14px; font-weight: 500; }
+.chapter-loc { font-size: 12px; color: var(--color-text-secondary); margin-left: auto; }
+.chapter-body { display: none; padding: 1rem; background: var(--color-background-secondary); border-top: 0.5px solid var(--color-border-tertiary); }
+.chapter-body.open { display: block; }
+.chapter-body p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 8px; }
+.chapter-body strong { font-weight: 500; color: var(--color-text-primary); }
+.mini-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.mini-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+.enemy-tag { background: #FCEBEB; color: #791F1F; }
+.puzzle-tag { background: #EEEDFE; color: #3C3489; }
+.item-tag { background: #EAF3DE; color: #27500A; }
+
+.mechanic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.mechanic-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+.mechanic-icon { font-size: 18px; margin-bottom: 8px; }
+.mechanic-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.mechanic-card p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.scene-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+.scene-header { padding: 10px 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 8px; }
+.scene-label { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+.scene-lbl-action { background: #FAECE7; color: #712B13; }
+.scene-lbl-horror { background: #FCEBEB; color: #791F1F; }
+.scene-lbl-emotion { background: #EEEDFE; color: #3C3489; }
+.scene-lbl-log { background: #EAF3DE; color: #27500A; }
+.scene-title { font-size: 14px; font-weight: 500; }
+.scene-body { padding: 1rem 1.25rem; font-size: 13px; line-height: 1.8; color: var(--color-text-secondary); }
+.dialogue { border-left: 2px solid var(--color-border-secondary); padding-left: 12px; margin: 8px 0; font-style: italic; }
+.speaker { font-style: normal; font-weight: 500; color: var(--color-text-primary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.hook-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+.hook-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.hook-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+.log-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; margin: 10px 0; font-size: 12px; line-height: 1.7; color: var(--color-text-secondary); border-left: 2px solid #533AB7; }
+.log-id { font-weight: 500; color: #533AB7; font-size: 11px; margin-bottom: 4px; }
+</style>
+
+<div class="gdd">
+  <div class="title-block">
+    <h1>Lion's Dark Forest</h1>
+     <h2> Craft Master Studios Presents</h2> 
+    <div class="sub">Game Design Document — Survival Horror Adventure</div>
+    <div class="genre-tags">
+      <span class="tag tag-purple">Survival Horror</span>
+      <span class="tag tag-coral">Third-Person Action</span>
+      <span class="tag tag-teal">Puzzle / Exploration</span>
+      <span class="tag tag-purple">Single Player</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="show('plot')">Plot</button>
+    <button class="nav-btn" onclick="show('characters')">Characters</button>
+    <button class="nav-btn" onclick="show('chapters')">Chapters</button>
+    <button class="nav-btn" onclick="show('mechanics')">Mechanics</button>
+    <button class="nav-btn" onclick="show('scenes')">Key Scenes</button>
+    <button class="nav-btn" onclick="show('sequel')">Sequel Hook</button>
+  </div>
+
+  <div id="sec-plot" class="section visible">
+    <div class="section-title">Full Plot Summary</div>
+    <div class="card">
+      <h3>Setting</h3>
+      <p>A dense, ancient forest cloaked in permanent fog. Deep inside, buried beneath layers of earth and forgotten time, lies Sigma Lab — a clandestine bio-research facility that once pursued the apex of viral enhancement technology. It was sealed after a catastrophic outbreak. No one was supposed to survive. No one was supposed to return.</p>
+    </div>
+    <div class="card">
+      <h3>The Story</h3>
+      <p>Explorer <strong>Lili</strong> and her partner <strong>Andri</strong> are dispatched to investigate a series of disappearances near the Black Pine Forest reserve. Accompanying them is <strong>Lion</strong>, a prototype humanoid android assigned to the mission by a classified government agency — cold, precise, and emotionless on arrival.</p>
+      <p style="margin-top:8px;">The fog thickens as they enter. Blood trails and silence greet them. What begins as a search mission quickly becomes a desperate fight for survival as the forest reveals its horrors: infected villagers, mutated wildlife, and something far worse lurking beneath the ground.</p>
+      <p style="margin-top:8px;">As the team descends into Sigma Lab, they piece together the truth — a viral agent called <strong>VX-ANIMA</strong> was engineered here to evolve human consciousness. It escaped containment. The infected are not just monsters; they are failed experiments. And Lion, exposed to residual VX-ANIMA traces in the air, begins to change — circuits firing in patterns no engineer ever programmed. Fear. Protectiveness. Sacrifice.</p>
+      <p style="margin-top:8px;">The trio race to destroy the virus source at the lab's core before the facility collapses — but Lion's decision at the final moment will haunt the sequel.</p>
+    </div>
+    <div class="card">
+      <h3>Core Theme</h3>
+      <p>What makes us human — memory, fear, or the choice to protect others even at the cost of ourselves? Lion's arc answers this question without ever being born.</p>
+    </div>
+  </div>
+
+  <div id="sec-characters" class="section">
+    <div class="section-title">Character Bios</div>
+    <div class="char-grid">
+      <div class="char-card char-lili">
+        <div class="char-icon">LI</div>
+        <div class="char-name">Lili</div>
+        <div class="char-role">Lead Explorer — Player Character</div>
+        <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:8px;">Resourceful and fearless, Lili has explored abandoned sites across three continents. She reads environments like books and never panics — at least not visibly. Her sharp instincts make her the best person to be stranded in a nightmare forest with.</p>
+        <span class="char-trait trait-combat">Weapons</span>
+        <span class="char-trait trait-tech">Puzzles</span>
+        <span class="char-trait trait-combat">Navigation</span>
+      </div>
+      <div class="char-card char-andri">
+        <div class="char-icon">AN</div>
+        <div class="char-name">Andri</div>
+        <div class="char-role">Combat Specialist — AI Companion</div>
+        <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:8px;">Strong, grounded, and fiercely protective. Andri has Lili's back in every firefight and keeps morale from collapsing when the darkness presses in. She's the team's emotional anchor — until the lab tests even her courage.</p>
+        <span class="char-trait trait-combat">Melee</span>
+        <span class="char-trait trait-support">Teamwork</span>
+        <span class="char-trait trait-combat">Defense</span>
+      </div>
+      <div class="char-card char-lion">
+        <div class="char-icon">LN</div>
+        <div class="char-name">Lion</div>
+        <div class="char-role">Android Protector — VX-Evolved</div>
+        <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:8px;">A tactical android with glowing amber eyes and plated combat gear. Built for zero-emotion efficiency. As VX-ANIMA traces permeate his systems, behavioral subroutines collapse and something older — something human — begins to surface. His pauses grow longer. His eyes linger.</p>
+        <span class="char-trait trait-tech">Hacking</span>
+        <span class="char-trait trait-tech">Scanning</span>
+        <span class="char-trait trait-support">Evolving</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="sec-chapters" class="section">
+    <div class="section-title">Chapter Breakdown — click to expand</div>
+    <div class="chapter-list">
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Prologue</span>
+          <span class="chapter-title">Into the Dark</span>
+          <span class="chapter-loc">Forest Road</span>
+        </div>
+        <div class="chapter-body">
+          <p>The team arrives by jeep as fog rolls across the road like a living thing. Lion scans the treeline — heat signatures, then nothing. Tire tracks end abruptly. A door lies open on the road ahead. No body. No noise. Just the trees breathing.</p>
+          <p><strong>Key moment:</strong> Lion's first scan reveals traces of an unknown pathogen in the air. He logs it. Says nothing.</p>
+          <div class="mini-tags">
+            <span class="mini-tag puzzle-tag">Tutorial: inventory</span>
+            <span class="mini-tag item-tag">Herb x2, Pistol</span>
+            <span class="mini-tag enemy-tag">No enemies yet — tension only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Ch. 1</span>
+          <span class="chapter-title">Forest Approach</span>
+          <span class="chapter-loc">Deep Woods</span>
+        </div>
+        <div class="chapter-body">
+          <p>The team follows blood trails through dense fog. Trees groan. A distant howl. They find a ranger's cabin — ransacked, a hand-written warning on the wall: <em>"DON'T GO UNDERGROUND."</em></p>
+          <p><strong>Enemies:</strong> First infected villager encounter — shambling, gurgling, aggressive. A mutated wolf ambush near the ravine bridge.</p>
+          <p><strong>Puzzle:</strong> Find the 3-digit gate code hidden across torn ranger notes. Lion can scan for ink impressions on paper to find erased digits.</p>
+          <div class="mini-tags">
+            <span class="mini-tag enemy-tag">Infected x3, Mutant Wolf</span>
+            <span class="mini-tag puzzle-tag">Gate code puzzle</span>
+            <span class="mini-tag item-tag">Ammo, Green Herb, Map Fragment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Ch. 2</span>
+          <span class="chapter-title">Lab Entry</span>
+          <span class="chapter-loc">Underground Entrance</span>
+        </div>
+        <div class="chapter-body">
+          <p>A rusted hatch beneath a collapsed research tent leads down. Emergency lighting flickers. The air is thick and wrong-smelling. First audio log found — a panicked scientist. Something got into ventilation on Day 11.</p>
+          <p><strong>Jump scare:</strong> A body slumped against a console suddenly lurches upright when Lili walks past — not quite dead.</p>
+          <p><strong>Puzzle:</strong> Power must be routed to two separate doors. Lion hacks the fuse panel; Lili must physically move a breaker lever in a flooded room while Andri holds back approaching infected.</p>
+          <div class="mini-tags">
+            <span class="mini-tag enemy-tag">Crawlers (ceiling), Lab Infected x4</span>
+            <span class="mini-tag puzzle-tag">Power routing puzzle</span>
+            <span class="mini-tag item-tag">Audio Log 01, Shotgun Shells</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Ch. 3</span>
+          <span class="chapter-title">Deeper Lab</span>
+          <span class="chapter-loc">Research Wing B</span>
+        </div>
+        <div class="chapter-body">
+          <p>Descending further, the team finds a working computer terminal and fragments of the VX-ANIMA research logs. The virus doesn't just infect — it tries to evolve its host. Most couldn't survive the process.</p>
+          <p><strong>Lion's first anomaly:</strong> Lion freezes for 3 seconds before a flooded corridor. Lili asks if he's functioning. He responds: <em>"...Yes. I was... calculating route options."</em> He wasn't.</p>
+          <p><strong>Puzzle:</strong> A keycard locked in a sealed specimen case. The combination is embedded across three lab journals scattered in different rooms.</p>
+          <div class="mini-tags">
+            <span class="mini-tag enemy-tag">Armored Lab Mutant (mini-boss)</span>
+            <span class="mini-tag puzzle-tag">Keycard + journal combo</span>
+            <span class="mini-tag item-tag">Audio Log 02, Mixed Herbs, Lion Memory Fragment 01</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Ch. 4</span>
+          <span class="chapter-title">The Damaged Core</span>
+          <span class="chapter-loc">Engineering Level</span>
+        </div>
+        <div class="chapter-body">
+          <p>Lion takes damage shielding Andri from a collapsing ceiling. One eye goes dark. His movement stutters. Yet when Andri says <em>"We can leave you here, Lion — wait for us."</em> he replies: <em>"No."</em> Just that. One word. No tactical justification.</p>
+          <p><strong>Gameplay shift:</strong> Lion can no longer hack at full speed. Players must find bypass cables to reroute his damaged ports while managing enemy pressure.</p>
+          <div class="mini-tags">
+            <span class="mini-tag enemy-tag">Swarm Crawlers</span>
+            <span class="mini-tag puzzle-tag">Circuit bypass puzzle</span>
+            <span class="mini-tag item-tag">Lion Memory Fragment 02, First Aid Spray</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Ch. 5</span>
+          <span class="chapter-title">The Colossus</span>
+          <span class="chapter-loc">Containment Hall</span>
+        </div>
+        <div class="chapter-body">
+          <p>A massive mutant — <strong>HOST ZERO</strong>, the original test subject — breaks from its containment tank. Twelve feet tall. Bone armor plating. Screams that shake dust from the ceiling. This is the mid-game boss requiring all three characters to coordinate.</p>
+          <p><strong>Strategy:</strong> Lili draws fire, Andri attacks weak points on its back, Lion (damaged) uses one final hack to trigger the room's emergency sprinkler — dousing HOST ZERO in coolant and slowing it for the killing blow.</p>
+          <div class="mini-tags">
+            <span class="mini-tag enemy-tag">HOST ZERO — Boss</span>
+            <span class="mini-tag puzzle-tag">Environmental hack trigger</span>
+            <span class="mini-tag item-tag">Lab Master Key, Heavy Ammo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-header" onclick="toggleChapter(this)">
+          <span class="chapter-num tag-coral tag">Ch. 6–7</span>
+          <span class="chapter-title">The Source & Escape</span>
+          <span class="chapter-loc">Core Chamber / Forest</span>
+        </div>
+        <div class="chapter-body">
+          <p>The VX-ANIMA source is a pulsing, organic growth fused with the lab's reactor core — a hybrid of machine and mutation. Defeating it requires flooding the chamber with a chemical retardant (puzzle: mixing two agents at correct ratios). The lab begins to collapse.</p>
+          <p><strong>Lion's sacrifice:</strong> A sealed blast door blocks the team's escape route. It requires a sustained manual override — someone must stay and hold the panel while the others run. Lion steps forward. Lili tries to argue. Lion says: <em>"I am... afraid. Is that strange?"</em> Then he smiles — a thing no one programmed him to do. He holds the door.</p>
+          <p><strong>Post-escape:</strong> The forest. Dawn light. Andri and Lili collapse at the treeline. In the rubble behind them, a faint amber glow pulses. A small core fragment, intact.</p>
+          <div class="mini-tags">
+            <span class="mini-tag enemy-tag">Final Boss — VX-SOURCE</span>
+            <span class="mini-tag puzzle-tag">Chemical ratio mixing</span>
+            <span class="mini-tag item-tag">Ending cinematic + Memory Fragment 03</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="sec-mechanics" class="section">
+    <div class="section-title">Gameplay Mechanics</div>
+    <div class="mechanic-grid">
+      <div class="mechanic-card">
+        <div class="mechanic-icon">🎒</div>
+        <h4>Inventory (8 slots)</h4>
+        <p>Grid-based, limited to 8 items. Herbs combine to heal. Ammo types: pistol, shotgun, heavy. Every slot decision matters.</p>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon">🔦</div>
+        <h4>Visibility System</h4>
+        <p>Fog and darkness limit range. Flashlight drains battery. Lion's scanner reveals hidden items and enemy positions briefly.</p>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon">🔐</div>
+        <h4>Puzzles</h4>
+        <p>Code locks, circuit rerouting, keycard hunting, chemical mixing. Lion assists with hacking; Lili solves logic; Andri enables access by holding enemies.</p>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon">🎯</div>
+        <h4>Combat</h4>
+        <p>Tense, slow aiming. Headshots stagger. Running and hiding is always viable. Ammo is scarce — melee as last resort.</p>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon">🤖</div>
+        <h4>Lion's Abilities</h4>
+        <p>Door hacking, enemy scanning, signal tracking. Degrade as he takes damage. New emotional responses unlock new dialogue trees.</p>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon">🌿</div>
+        <h4>Herb System</h4>
+        <p>Green (small heal), Blue (status cure), Red (boost). Combine: G+R = full heal. Scarcity forces triage — who needs it most?</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="sec-scenes" class="section">
+    <div class="section-title">Key Scenes &amp; Dialogues</div>
+
+    <div class="scene-card">
+      <div class="scene-header">
+        <span class="scene-label scene-lbl-horror">Horror Moment</span>
+        <span class="scene-title">The Ranger's Wall</span>
+      </div>
+      <div class="scene-body">
+        <p>The cabin interior is dark. Andri's flashlight sweeps slowly. On the wall, written in dried dark brown: <em>DO NOT GO UNDERGROUND. IT BREATHES. IT WAITS.</em></p>
+        <div class="dialogue"><span class="speaker">Andri:</span> "Someone wrote this in a hurry."</div>
+        <div class="dialogue"><span class="speaker">Lili:</span> "In what, I don't want to know."</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "Biometric analysis suggests the author survived at least six more hours after writing this. There is no further data."</div>
+        <p style="margin-top:8px;font-style:italic;color:var(--color-text-tertiary);">A pause. The trees creak outside. Something moves near the window — too large for wind.</p>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-header">
+        <span class="scene-label scene-lbl-action">Action Scene</span>
+        <span class="scene-title">The Wolf Pack</span>
+      </div>
+      <div class="scene-body">
+        <p>Three mutated wolves — spines protruding, eyes milky white — emerge from the fog simultaneously. There are only 8 bullets between Lili and Andri.</p>
+        <div class="dialogue"><span class="speaker">Lili:</span> "There's three of them and — Lion, I need that gate open NOW."</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "Processing. Eleven seconds."</div>
+        <div class="dialogue"><span class="speaker">Andri:</span> "We don't have eleven seconds!"</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "Eight seconds."</div>
+        <p style="margin-top:8px;font-style:italic;color:var(--color-text-tertiary);">Player must choose: spend bullets or run tight circles around the wolves to stall. Wrong choices cost herbs.</p>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-header">
+        <span class="scene-label scene-lbl-emotion">Lion Evolves</span>
+        <span class="scene-title">The First Pause</span>
+      </div>
+      <div class="scene-body">
+        <p>After Lion shields Andri from a collapsing beam, he stands still for a long, unusual moment. Andri touches his arm.</p>
+        <div class="dialogue"><span class="speaker">Andri:</span> "...Are you okay?"</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "I am... functional." [3-second pause] "You were not injured."</div>
+        <div class="dialogue"><span class="speaker">Andri:</span> "I know. Because of you."</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "...Yes." [his amber eye flickers] "That is... acceptable."</div>
+        <p style="margin-top:8px;font-style:italic;color:var(--color-text-tertiary);">Subtle but unmistakable. The player feels it before the characters name it.</p>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-header">
+        <span class="scene-label scene-lbl-log">Audio Log</span>
+        <span class="scene-title">Log Entry — Dr. Vaseva, Day 14</span>
+      </div>
+      <div class="scene-body">
+        <p style="font-style:italic;color:var(--color-text-tertiary);">[Static. A woman's voice, exhausted.]</p>
+        <div class="dialogue">"VX-ANIMA is not a weapon. I've said this from the beginning. It seeks to complete — to fill gaps in cognition, in feeling. Subjects who survive begin to remember things. Things they never experienced. Dr. Park says the android unit we received neural mapping from — the law enforcement one — the one who lost his family — he wonders if... if these are his memories surfacing somehow in the strain. That's not possible. That's not... I don't know anymore. Day 14. Half the staff is gone. Whatever they've become, they're not in pain. That's the worst part. They seem... peaceful."</div>
+        <p style="margin-top:8px;font-style:italic;color:var(--color-text-tertiary);">[Soft footsteps. Recording ends.]</p>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-header">
+        <span class="scene-label scene-lbl-emotion">Sacrifice</span>
+        <span class="scene-title">The Blast Door</span>
+      </div>
+      <div class="scene-body">
+        <p>Red emergency lights pulse. The lab shudders. The blast door requires a continuous manual signal to stay open.</p>
+        <div class="dialogue"><span class="speaker">Lili:</span> "Lion — we find another way. Together."</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "There is no other way. I have calculated all routes."</div>
+        <div class="dialogue"><span class="speaker">Andri:</span> [voice breaking] "Then we stay too."</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "No." [His remaining amber eye looks at each of them.] "I am... afraid. Is that strange?"</div>
+        <div class="dialogue"><span class="speaker">Lili:</span> [quietly] "No. It's not strange at all."</div>
+        <div class="dialogue"><span class="speaker">Lion:</span> "Good." [He places his hand on the panel. Smiles — unprogrammed, unscripted.] "Go. I will hold."</div>
+        <p style="margin-top:8px;font-style:italic;color:var(--color-text-tertiary);">The door holds. Dust and debris. Then silence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="sec-sequel" class="section">
+    <div class="section-title">Sequel Hook &amp; Lion's Backstory</div>
+
+    <div class="hook-card">
+      <h3>The Surviving Fragment</h3>
+      <p>In the post-credits scene, a recovery team picks through the ruins. A gloved hand lifts a small hexagonal core module — amber light pulsing faintly inside. Stamped on the casing: <strong>UNIT: L10N / ORIGIN: CLASSIFIED / NEURAL BASE: DETECTIVE J. ARKWELL.</strong> The light blinks once. Twice. Then steadily.</p>
+    </div>
+
+    <div class="hook-card">
+      <h3>Lion's Origin: Audio Log Trail</h3>
+      <div class="log-block">
+        <div class="log-id">Memory Fragment 01 — Lab Server, Recovered File "ORIGIN_L10N.dat"</div>
+        "Subject Arkwell. Decorated officer. Lost his wife and daughter to a cartel killing he was building a case against. Continued working. Refused psychological leave. Said — and I quote — 'I don't stop because stopping means it was for nothing.' Neural pattern mapping took four sessions. He never knew what we used them for. He signed a research consent form. That was enough, legally."
+      </div>
+      <div class="log-block">
+        <div class="log-id">Memory Fragment 02 — Lion System Glitch Log (Ch. 3)</div>
+        [Anomalous subroutine detected — origin: unknown emotional processing node]
+        Playback fragment: a child's laughter. A kitchen. Rain on glass. Subject cross-reference: Arkwell, J. — family incident file. CLASSIFIED.
+        [Node attempting self-deletion... failed. Node expanding.]
+      </div>
+      <div class="log-block">
+        <div class="log-id">Memory Fragment 03 — Post-Escape, Core Module Internal Log</div>
+        "I remembered something. A yellow raincoat. Small hands. A voice saying 'Daddy don't go.' I do not know whose memory this is. I do not know if it matters. I chose to stay. I think... he would have too."
+      </div>
+    </div>
+
+    <div class="hook-card">
+      <h3>Sequel Setup: Lion's Return</h3>
+      <p>In the sequel, the agency that created Lion recovers the fragment and attempts to reboot him — stripped of the emotional corruption. But VX-ANIMA has permanently fused with his core architecture. He boots up different: quieter, with flashes of Arkwell's memories bleeding into his tactical logic. The sequel explores whether Lion is now something entirely new — and what he chooses to protect when no mission parameter compels him to.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('visible');
+  event.target.classList.add('active');
+}
+function toggleChapter(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+</script>
